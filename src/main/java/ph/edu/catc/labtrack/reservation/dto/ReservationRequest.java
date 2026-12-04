@@ -14,7 +14,7 @@ import java.time.LocalDate;
 public record ReservationRequest(
         @NotNull(message = "Choose the equipment to reserve") Long equipmentId,
         @Min(value = 1, message = "Choose at least 1 unit")
-        @Max(value = ReservationService.MAX_PER_REQUEST, message = "You can reserve up to 3 units per request")
+        @Max(value = ReservationService.MAX_ACTIVE_ITEMS, message = "You can reserve up to 3 items in total")
         int quantity,
         @NotBlank(message = "Please enter the subject you will use it for")
         @Size(max = 80, message = "Subject is too long (80 characters max)") String subject,

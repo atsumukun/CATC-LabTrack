@@ -5,7 +5,7 @@
     const csrfHeader = body.dataset.csrfHeader;
     const csrfToken = body.dataset.csrfToken;
     const reserveUrl = body.dataset.reserveUrl || '/api/reservations';
-    const MAX_QTY = Number(body.dataset.maxQty) || 3;
+    const remaining = Number(body.dataset.remaining);
     const RETURN_DAYS = Number(body.dataset.returnDays) || 3;
 
     const $ = (selector, root = document) => root.querySelector(selector);
@@ -109,9 +109,9 @@
         qtyMinus.disabled = state.qty <= 1;
         qtyPlus.disabled = state.qty >= state.max;
         const free = state.item.available;
-        qtyHint.textContent = free < MAX_QTY
+        qtyHint.textContent = free < remaining
             ? `Only ${free} ${free === 1 ? 'unit is' : 'units are'} free right now.`
-            : `${free} of ${state.item.total} units free. Maximum of ${MAX_QTY} per request.`;
+            : `${free} of ${state.item.total} units free. Your remaining allowance is ${remaining}.`;
     }
 
     function updateReturnHint() {
@@ -182,7 +182,7 @@
             available,
             total: Number(row.dataset.total),
         };
-        state.max = Math.min(available, MAX_QTY);
+        state.max = Math.min(available, remaining);
         state.qty = 1;
         state.stale = false;
 

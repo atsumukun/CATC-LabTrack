@@ -4,7 +4,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ph.edu.catc.labtrack.equipment.repository.EquipmentRepository;
-import ph.edu.catc.labtrack.profile.ProfileService;
+import ph.edu.catc.labtrack.profile.UserProfileRepository;
 import ph.edu.catc.labtrack.reservation.dto.ReservationRequest;
 import ph.edu.catc.labtrack.reservation.dto.ReservationResponse;
 import ph.edu.catc.labtrack.reservation.model.Reservation;
@@ -15,8 +15,8 @@ import ph.edu.catc.labtrack.reservation.model.ReservationStatus;
 
 @Service
 public class ReservationService {
-    /** Most units one person can reserve in a single request. */
-    public static final int MAX_PER_REQUEST = 3;
+    /** Total units a borrower may have pending or checked out. */
+    public static final int MAX_ACTIVE_ITEMS = 3;
     /** Equipment must be returned this many days after the borrow date. */
     public static final int RETURN_DAYS = 3;
     /** Fine in pesos for each day an item is returned late. */
@@ -24,10 +24,10 @@ public class ReservationService {
 
     private final ReservationRepository reservations;
     private final EquipmentRepository equipment;
-    private final ProfileService profiles;
+    private final UserProfileRepository profiles;
 
     public ReservationService(ReservationRepository reservations, EquipmentRepository equipment,
-                              ProfileService profiles) {
+                              UserProfileRepository profiles) {
         this.reservations = reservations;
         this.equipment = equipment;
         this.profiles = profiles;
@@ -35,7 +35,8 @@ public class ReservationService {
 
     @Transactional
     public ReservationResponse reserve(ReservationRequest input, String username) {
-        var profile = profiles.find(username).orElseThrow(() -> new ReservationException(
+        // Serialize bookings for this borrower even when they select different equipment.
+        var profile = profiles.findLockedByUsername(username).orElseThrow(() -> new ReservationException(
                 "Your student profile isn't set up yet. Please see the laboratory custodian.", HttpStatus.CONFLICT));
 
         var item = equipment.findForUpdate(input.equipmentId())
@@ -50,11 +51,21 @@ public class ReservationService {
                     + " free right now. Lower the quantity and try again.", HttpStatus.CONFLICT);
         }
 
+        if (input.quantity() > remainingAllowance(username)) {
+            throw new ReservationException("You can have at most " + MAX_ACTIVE_ITEMS
+                    + " items reserved or borrowed at once.", HttpStatus.CONFLICT);
+        }
         item.reserveUnits(input.quantity());
-        var saved = reservations.save(new Reservation(item, input.quantity(), profile.fullName(),
-                profile.studentId(), profile.yearLevel(), profile.program(),
+        var saved = reservations.save(new Reservation(item, input.quantity(), profile.getFullName(),
+                profile.getStudentId(), profile.getYearLevel(), profile.getProgram(),
                 input.subject().strip(), input.useDate(), input.useDate().plusDays(RETURN_DAYS), username));
         return ReservationResponse.from(saved);
+    }
+
+    @Transactional(readOnly = true)
+    public int remainingAllowance(String username) {
+        long active = reservations.sumQuantity(username, List.of(ReservationStatus.PENDING, ReservationStatus.BORROWED));
+        return (int) Math.max(0, MAX_ACTIVE_ITEMS - active);
     }
 
     @Transactional(readOnly = true)

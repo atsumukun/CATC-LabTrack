@@ -24,6 +24,8 @@ The demo starts with six equipment records. It stores data in memory, so restart
 
 ## Try a reservation
 
+Each student can have **three items total** across pending reservations and borrowed equipment. Two meters and one clamp use all three places. A return or cancellation frees the corresponding places.
+
 1. Sign in as `user` and search for **Clamp Meter**. Check its lab location and available quantity.
 2. Reserve one unit and open **My Reservations**. Find the reservation reference and planned return date, which is three days after the selected borrow date.
 3. Sign out and sign in as `admin`. Use the reference to find the reservation and confirm pickup.
@@ -50,10 +52,10 @@ Spring Security checks access before the controller validates the request. The e
 
 | Member | Developer role | What they build and demonstrate |
 |---|---|---|
-| 1 | Team leader and backend service developer | Maintains the IntelliJ and Maven setup, merges the team's work, and writes the equipment business logic. Shows that an item can keep its own asset code on update and that assigning another item's code is rejected. |
-| 2 | Database developer | Defines equipment fields and allowed statuses, enforces unique asset codes in the database, and writes the location search query. Shows that filtering by `EE Laboratory` returns a saved multimeter. |
+| 1 | Team leader, database and backend developer | Maintains the project setup and integration, designs the database, and implements inventory queries, asset-code constraints, and borrowing rules. Shows that an item can keep its own asset code on update and that assigning another item's code is rejected. |
+| 2 | Project designer and frontend developer | Designs the screens and builds the inventory list, search, equipment form, and reservation workflow. Demonstrates how a student finds an item and sees their remaining borrowing allowance. |
 | 3 | REST API developer | Builds the create, list, view, update, and delete endpoints. Validates incoming JSON and handles invalid input, missing records, and duplicate codes. Demonstrates a successful create and a rejected invalid request. |
 | 4 | Security developer | Sets up database-backed USER and ADMIN accounts, BCrypt password hashing, HTTP Basic authentication, and CSRF protection. Shows that a USER with a valid token gets `403 Forbidden` on deletion and that an ADMIN can delete the same item. |
-| 5 | Testing and demo developer | Maintains the shared HTTP requests, runs the ten equipment checks, and records expected and actual results. Builds and demonstrates the browser inventory list, location search, and add-equipment form. |
+| 5 | Testing and demo developer | Maintains the shared HTTP requests, runs the ten equipment checks, and records expected and actual results. Verifies the browser workflows and demonstrates the borrowing limit. |
 
 **AI-use note.** ChatGPT/Codex assisted with implementation, test preparation, and documentation.

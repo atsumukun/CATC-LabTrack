@@ -38,7 +38,6 @@ public class RegisterPages {
     private void common(Authentication account, Model model) {
         model.addAttribute("username", account.getName());
         model.addAttribute("profile", profiles.find(account.getName()).orElse(null));
-        model.addAttribute("maxQty", ReservationService.MAX_PER_REQUEST);
         model.addAttribute("returnDays", ReservationService.RETURN_DAYS);
         model.addAttribute("lateFine", ReservationService.LATE_FINE_PER_DAY);
     }
@@ -58,6 +57,8 @@ public class RegisterPages {
         model.addAttribute("statuses", Status.values());
         model.addAttribute("totalCount", all.size());
         model.addAttribute("availableCount", all.stream().filter(i -> i.availableUnits() > 0).count());
+        model.addAttribute("maxItems", ReservationService.MAX_ACTIVE_ITEMS);
+        model.addAttribute("remaining", reservations.remainingAllowance(account.getName()));
         model.addAttribute("reservationCount", reservations.mine(account.getName()).size());
         return "user/register";
     }

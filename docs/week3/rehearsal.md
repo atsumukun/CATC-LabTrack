@@ -4,8 +4,8 @@ Start LabTrackApplication in IntelliJ with JDK 25. Use the module folder contain
 
 | Time | Suggested speaker | Show and explain |
 |---|---|---|
-| 0–2 min | Team leader and backend service developer | Introduce the five labs and the missing inventory list. Show the running app and the H2 seed. Use checks 3 and 7 to show an update that keeps its asset code and one that conflicts. |
-| 2–4 min | Database developer | Filter by EE Laboratory to find a saved multimeter. Explain the equipment fields, allowed statuses and unique asset code constraint. |
+| 0–2 min | Team leader, database and backend developer | Introduce the five labs and the missing inventory list. Explain the database schema, location query and backend borrowing rules. Use checks 3 and 7 to show an update that keeps its asset code and one that conflicts. |
+| 2–4 min | Project designer and frontend developer | Show the inventory and equipment form. Search by location, open a reservation and explain how the screen displays the student’s remaining allowance. |
 | 4–6 min | REST API developer | Run checks 1 and 5. Point out the generated ID, request record, @Valid and field-specific error. Explain where the invalid request stops. |
 | 6–8 min | Security developer | Use checks 8 and 9. Compare the anonymous GET with the authenticated USER delete. Show the token request, cookie handling and ADMIN-only matcher. Use check 4 to show successful deletion. |
 | 8–12 min | Testing and demo developer | Show the expected and actual results of the ten checks. Demonstrate the equipment list, location search and add-equipment form. Log in as user, search for Clamp, reserve one unit, enter the subject, review the date, accept terms and confirm. Find the same reference in My Reservations. As admin, confirm pickup and record return. Trace the write from ReservationController to ReservationService, the repositories and H2. |

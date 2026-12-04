@@ -8,7 +8,7 @@
   <link rel="stylesheet" th:href="@{/css/user-dashboard.css}">
   <script th:src="@{/js/user-dashboard.js}" defer></script>
 </head>
-<body th:attr="data-csrf-header=${_csrf.headerName},data-csrf-token=${_csrf.token},data-max-qty=${maxQty},data-return-days=${returnDays},data-reserve-url=@{/api/reservations}">
+<body th:attr="data-csrf-header=${_csrf.headerName},data-csrf-token=${_csrf.token},data-remaining=${remaining},data-return-days=${returnDays},data-reserve-url=@{/api/reservations}">
 <a class="skip" href="#equipment">Skip to equipment list</a>
 
 <header th:replace="~{user/fragments :: topbar('equipment')}"></header>
@@ -18,7 +18,7 @@
     <div>
       <p class="hero-kicker">Student workspace</p>
       <h1>Borrow lab equipment</h1>
-      <p>Pick an item, choose how many you need (up to <span th:text="${maxQty}">3</span> per request) and send your reservation to the custodian.</p>
+      <p>You can have up to <span th:text="${maxItems}">3</span> items reserved or borrowed at once. You can reserve <strong th:text="${remaining}">3</strong> more.</p>
     </div>
     <ul class="stats" aria-label="Summary">
       <li><b th:text="${totalCount}">0</b><span>Equipment listed</span></li>
@@ -90,7 +90,7 @@
             <small class="units" th:text="${item.availableUnits() + ' of ' + item.totalUnits() + ' free'}">3 of 3 free</small>
           </td>
           <td class="action">
-            <button type="button" class="btn btn-primary reserve" th:disabled="${item.availableUnits() == 0 or profile == null}"
+            <button type="button" class="btn btn-primary reserve" th:disabled="${item.availableUnits() == 0 or remaining == 0 or profile == null}"
                     th:text="${item.availableUnits() == 0} ? 'Unavailable' : 'Reserve'">Reserve</button>
           </td>
         </tr>

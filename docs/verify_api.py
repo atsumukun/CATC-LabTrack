@@ -56,7 +56,7 @@ def verify():
     admin.csrf()
     item = {
         "assetCode": "EE-MM-001",
-        "name": "Digital Multimeter",
+        "name": "Verification Multimeter",
         "location": "EE Laboratory",
         "status": "AVAILABLE",
     }
@@ -79,7 +79,7 @@ def verify():
     assert user.request("GET", path, 200) == updated
 
     print("4. Delete as ADMIN")
-    disposable = admin.request("POST", EQUIPMENT, 201, dict(item, assetCode="EE-MM-002"))
+    disposable = admin.request("POST", EQUIPMENT, 201, dict(item, assetCode="EE-MM-002", name="Verification Meter 2"))
     disposable_path = f"{EQUIPMENT}/{disposable['id']}"
     admin.request("DELETE", disposable_path, 204)
     admin.request("GET", disposable_path, 404)
@@ -97,7 +97,7 @@ def verify():
 
     print("7. Duplicate code on create and update")
     user.request("POST", EQUIPMENT, 409, dict(item, assetCode="ee-mm-001"))
-    other = user.request("POST", EQUIPMENT, 201, dict(item, assetCode="EE-MM-003"))
+    other = user.request("POST", EQUIPMENT, 201, dict(item, assetCode="EE-MM-003", name="Verification Meter 3"))
     other_path = f"{EQUIPMENT}/{other['id']}"
     user.request("PUT", other_path, 409, item)
     assert user.request("GET", other_path, 200) == other
@@ -112,7 +112,7 @@ def verify():
     assert user.request("GET", path, 200) == updated
 
     print("10. Retrieve a new record in a separate request")
-    saved = user.request("POST", EQUIPMENT, 201, dict(item, assetCode="EE-MM-004"))
+    saved = user.request("POST", EQUIPMENT, 201, dict(item, assetCode="EE-MM-004", name="Verification Meter 4"))
     assert admin.request("GET", f"{EQUIPMENT}/{saved['id']}", 200) == saved
     print("All ten checks passed.")
 

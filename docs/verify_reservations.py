@@ -27,7 +27,7 @@ def verify():
     admin = Client("admin:admin-demo")
     for client in [*users, admin]:
         client.csrf()
-    item = dict(assetCode="TEST-" + uuid4().hex[:8], name="Test meter", location="Test lab",
+    item = dict(assetCode="TEST-" + uuid4().hex[:8], name="Test meter " + uuid4().hex[:8], location="Test lab",
                 status="AVAILABLE", totalUnits=1)
     created = admin.request("POST", EQUIPMENT, 201, item)
     path = EQUIPMENT + "/" + str(created["id"])
@@ -67,6 +67,30 @@ def verify():
     assert admin.request("GET", path, 200)["availableUnits"] == 1
     print("PASS: custodian permissions, pickup, return, cancellation and status conflict.")
     print("PASS: quantity limits, competing requests for the final unit, stock and per-account history.")
+
+    # Two borrowed units leave one place, even for simultaneous requests for different items.
+    extra = [admin.request("POST", EQUIPMENT, 201, dict(item, assetCode="TEST-" + uuid4().hex[:8], name="Limit meter " + uuid4().hex[:8], totalUnits=3))
+             for _ in range(2)]
+    double = users[0].request("POST", "/api/reservations", 201,
+                              dict(request, equipmentId=extra[0]["id"], quantity=2))
+    status_path = f"/api/reservations/{double['id']}/status/"
+    admin.request("PUT", status_path + "BORROWED", 200)
+    candidates = [request, dict(request, equipmentId=extra[1]["id"])]
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results = list(pool.map(reserve, users, candidates))
+    assert sorted(results) == [201, 409], results
+    blocked = candidates[results.index(409)]
+    users[0].request("POST", "/api/reservations", 409, blocked)
+    admin.request("PUT", status_path + "RETURNED", 200)
+    replacement = users[0].request("POST", "/api/reservations", 201,
+                                   dict(request, equipmentId=extra[0]["id"], quantity=2))
+    admin.request("PUT", f"/api/reservations/{replacement['id']}/status/CANCELLED", 200)
+    for booking in users[0].request("GET", "/api/reservations/mine", 200):
+        if booking["equipmentId"] == candidates[results.index(201)]["equipmentId"] and booking["status"] == "PENDING":
+            admin.request("PUT", f"/api/reservations/{booking['id']}/status/CANCELLED", 200)
+    full = users[0].request("POST", "/api/reservations", 201, dict(request, equipmentId=extra[1]["id"], quantity=3))
+    admin.request("PUT", f"/api/reservations/{full['id']}/status/CANCELLED", 200)
+    print("PASS: three-item borrower limit across equipment, concurrent bookings, returns and cancellations.")
 
 
 if __name__ == "__main__":
