@@ -24,8 +24,6 @@ public class Reservation {
     @Column(nullable = false, length = 120)
     private String program;
     @Column(nullable = false, length = 80)
-    private String instructorName;
-    @Column(nullable = false, length = 80)
     private String subject;
     @Column(nullable = false)
     private LocalDate useDate;
@@ -41,7 +39,7 @@ public class Reservation {
     protected Reservation() {}
 
     public Reservation(Equipment equipment, int quantity, String borrowerName, String studentId,
-                       String yearLevel, String program, String instructorName, String subject,
+                       String yearLevel, String program, String subject,
                        LocalDate useDate, LocalDate returnDate, String requestedBy) {
         this.equipment = equipment;
         this.quantity = quantity;
@@ -49,7 +47,6 @@ public class Reservation {
         this.studentId = studentId;
         this.yearLevel = yearLevel;
         this.program = program;
-        this.instructorName = instructorName;
         this.subject = subject;
         this.useDate = useDate;
         this.returnDate = returnDate;
@@ -69,7 +66,6 @@ public class Reservation {
     public String getStudentId() { return studentId; }
     public String getYearLevel() { return yearLevel; }
     public String getProgram() { return program; }
-    public String getInstructorName() { return instructorName; }
     public String getSubject() { return subject; }
     public LocalDate getUseDate() { return useDate; }
     public LocalDate getReturnDate() { return returnDate; }

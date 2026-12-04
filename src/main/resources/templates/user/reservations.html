@@ -60,7 +60,7 @@
                     <td data-label="Equipment">
                         <strong th:text="${r.equipmentName()}">Digital Multimeter</strong>
                         <span class="muted" th:text="${r.assetCode()}">CODE</span><br>
-                        <small class="muted" th:text="${'Subject: ' + r.subject() + ' | Instructor: ' + r.instructorName()}">Subject</small>
+                        <small class="muted" th:text="${'Subject: ' + r.subject()}">Subject</small>
                     </td>
                     <td data-label="Qty" th:text="${r.quantity()}">1</td>
                     <td data-label="Borrow date" th:text="${#temporals.format(r.useDate(), 'MMM d, yyyy')}">Nov 21, 2026</td>

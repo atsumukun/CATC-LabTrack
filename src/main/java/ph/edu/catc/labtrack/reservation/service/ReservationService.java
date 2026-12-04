@@ -52,7 +52,7 @@ public class ReservationService {
 
         item.reserveUnits(input.quantity());
         var saved = reservations.save(new Reservation(item, input.quantity(), profile.fullName(),
-                profile.studentId(), profile.yearLevel(), profile.program(), input.instructorName() == null ? "Unspecified" : input.instructorName().strip(),
+                profile.studentId(), profile.yearLevel(), profile.program(),
                 input.subject().strip(), input.useDate(), input.useDate().plusDays(RETURN_DAYS), username));
         return ReservationResponse.from(saved);
     }

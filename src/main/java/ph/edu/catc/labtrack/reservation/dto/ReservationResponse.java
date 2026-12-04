@@ -8,7 +8,7 @@ import java.time.LocalDate;
 
 public record ReservationResponse(Long id, String reference, Long equipmentId, String assetCode,
                                   String equipmentName, int quantity, String borrowerName, String studentId,
-                                  String yearLevel, String program, String instructorName, String subject,
+                                  String yearLevel, String program, String subject,
                                   LocalDate useDate, LocalDate returnDate, ReservationStatus status,
                                   Instant createdAt) {
     @com.fasterxml.jackson.annotation.JsonProperty("course")
@@ -19,7 +19,7 @@ public record ReservationResponse(Long id, String reference, Long equipmentId, S
         var item = r.getEquipment();
         return new ReservationResponse(r.getId(), "RSV-%05d".formatted(r.getId()), item.getId(),
                 item.getAssetCode(), item.getName(), r.getQuantity(), r.getBorrowerName(), r.getStudentId(),
-                r.getYearLevel(), r.getProgram(), r.getInstructorName(), r.getSubject(), r.getUseDate(),
+                r.getYearLevel(), r.getProgram(), r.getSubject(), r.getUseDate(),
                 r.getReturnDate(), r.getStatus(), r.getCreatedAt());
     }
 }

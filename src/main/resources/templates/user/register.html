@@ -16,7 +16,7 @@
 <section class="hero">
   <div class="hero-inner">
     <div>
-      <p class="hero-kicker">Student &amp; instructor workspace</p>
+      <p class="hero-kicker">Student workspace</p>
       <h1>Borrow lab equipment</h1>
       <p>Pick an item, choose how many you need (up to <span th:text="${maxQty}">3</span> per request) and send your reservation to the custodian.</p>
     </div>
@@ -153,8 +153,6 @@
           </dl>
         </div>
 
-        <label class="field"><span>Name of instructor</span>
-          <input name="instructorName" required maxlength="80" placeholder="e.g. Engr. Maria Santos"></label>
         <label class="field"><span>Subject to be used</span>
           <input name="subject" required maxlength="80" placeholder="e.g. Electrical Circuits 1 Laboratory"></label>
         <label class="field"><span>Date you will borrow it</span>

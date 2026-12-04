@@ -156,7 +156,6 @@
             ['Student ID', profile.id],
             ['Program', profile.program],
             ['Year level', profile.year],
-            ['Instructor', v.instructorName.trim()],
             ['Subject to use', v.subject.trim()],
         ];
         const nodes = [];
@@ -215,7 +214,6 @@
         const payload = {
             equipmentId: state.item.id,
             quantity: state.qty,
-            instructorName: v.instructorName.trim(),
             subject: v.subject.trim(),
             useDate: v.useDate,
         };
