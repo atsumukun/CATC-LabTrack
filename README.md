@@ -58,4 +58,4 @@ Spring Security checks access before the controller validates the request. The e
 | 4 | Security developer | Sets up database-backed USER and ADMIN accounts, BCrypt password hashing, HTTP Basic authentication, and CSRF protection. Shows that a USER with a valid token gets `403 Forbidden` on deletion and that an ADMIN can delete the same item. |
 | 5 | Testing and demo developer | Maintains the shared HTTP requests, runs the ten equipment checks, and records expected and actual results. Verifies the browser workflows and demonstrates the borrowing limit. |
 
-**AI-use note.** ChatGPT/Codex assisted with implementation, test preparation, and documentation.
+**AI-use note.** ChatGPT/Codex and Claude assisted with implementation, test preparation, and documentation.
