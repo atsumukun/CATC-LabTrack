@@ -60,4 +60,4 @@ Spring Security checks access before the controller validates the request. The e
 
 **AI-use note.** ChatGPT/Codex and Claude assisted with implementation, test preparation, and documentation.
 
-**The Team's Note** The final write-up (editable and pdf files) and presentation tool is attached in **docs** folder with subfolder named **week 3**.
+**The Team's Note:** The final write-up (editable and pdf files) and presentation tool is attached in **docs** folder with subfolder named **week 3**.
