@@ -2,7 +2,7 @@
 
 LabTrack is CAT College’s shared laboratory equipment register. Students can look up an item, see which lab holds it, check how many units are available, and reserve what they need. Custodians use the same register to maintain inventory and track equipment from pickup to return.
 
-The register serves Computer Engineering, Electrical Engineering, Computer Science, Engineering Technology, and Information Technology. Each equipment record has a unique asset code, a name, a lab location, a status, and counts for total and available units.
+The register serves Computer Engineering, Electrical Engineering, Electronics Engineering, Computer Science, Engineering Technology, and Information Technology. Each equipment record has a unique asset code, a name, a lab location, a status, and counts for total and available units.
 
 ## Run the local demo
 
