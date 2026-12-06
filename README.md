@@ -59,3 +59,5 @@ Spring Security checks access before the controller validates the request. The e
 | 5 | Testing and demo developer | Maintains the shared HTTP requests, runs the ten equipment checks, and records expected and actual results. Verifies the browser workflows and demonstrates the borrowing limit. |
 
 **AI-use note.** ChatGPT/Codex and Claude assisted with implementation, test preparation, and documentation.
+
+**The Team's Note** The final write-up (editable and pdf files) and presentation tool is attached in **docs** folder with subfolder named **week 3**.
